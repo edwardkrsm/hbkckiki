@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hoàng Bùi Khánh Chi | Elite Portfolio</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet">
+    
+    <script src="https://unpkg.com/feather-icons"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['Montserrat', 'sans-serif'],
+                    },
+                    colors: {
+                        lux: {
+                            ivory: '#FBF9F6',      /* Premium Paper Background */
+                            mocha: '#2C2A29',      /* Deep Charcoal/Mocha for Text */
+                            champagne: '#C5A059',  /* Soft Muted Gold */
+                            sand: '#EBE6DF',       /* Soft Beige for borders */
+                            stone: '#8A8681',      /* Elegant Gray for muted text */
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: var(--lux-ivory);
+            color: var(--lux-mocha);
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            cursor: none; /* Custom cursor */
+        }
+
+        /* ── PREMIUM PAPER TEXTURE ── */
+        .paper-texture {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.4;
+            mix-blend-mode: multiply;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        /* ── CUSTOM ELEGANT CURSOR ── */
+        #cursor-dot {
+            position: fixed; width: 6px; height: 6px; background-color: #C5A059; border-radius: 50%;
+            pointer-events: none; z-index: 10000; transform: translate(-50%, -50%);
+            transition: width 0.3s, height 0.3s, background-color 0.3s;
+        }
+        #cursor-ring {
+            position: fixed; width: 40px; height: 40px; border: 1px solid rgba(197, 160, 89, 0.4); border-radius: 50%;
+            pointer-events: none; z-index: 9999; transform: translate(-50%, -50%);
+            transition: left 0.15s ease-out, top 0.15s ease-out, transform 0.3s;
+        }
+
+        /* ── CINEMATIC REVEAL ANIMATIONS ── */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal-delay-1 { transition-delay: 0.2s; }
+        .reveal-delay-2 { transition-delay: 0.4s; }
+
+        /* ── EDITORIAL MODULE CARDS ── */
+        .editorial-card {
+            background: #FFFFFF;
+            border: 1px solid var(--lux-sand);
+            transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(44, 42, 41, 0.02);
+        }
+        .editorial-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; width: 100%; height: 2px;
+            background: #C5A059;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .editorial-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 30px 60px rgba(44, 42, 41, 0.06);
+            border-color: rgba(197, 160, 89, 0.3);
+        }
+        .editorial-card:hover::after {
+            transform: scaleX(1);
+        }
+
+        /* ── IMAGE PARALLAX ── */
+        .parallax-bg {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        /* ── ELEGANT SCROLLBAR ── */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #FBF9F6; }
+        ::-webkit-scrollbar-thumb { background: #EBE6DF; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #C5A059; }
+
+        /* Typography refinements */
+        .tracking-widest-plus { letter-spacing: 0.3em; }
+    </style>
+</head>
+<body class="bg-lux-ivory text-lux-mocha">
+
+    <div class="paper-texture"></div>
+
+    <div id="cursor-dot"></div>
+    <div id="cursor-ring"></div>
+
+    <nav class="fixed top-0 w-full z-50 transition-all duration-700 border-b border-transparent" id="navbar">
+        <div class="max-w-7xl mx-auto px-8 py-8 flex justify-between items-center">
+            <div class="font-serif text-xl tracking-widest text-lux-mocha">
+                H.B.K.C
+            </div>
+            <div class="hidden md:flex space-x-12 text-[10px] tracking-widest-plus uppercase font-medium">
+                <a href="#overview" class="text-lux-stone hover:text-lux-champagne transition-colors duration-500 cursor-hover">The Vision</a>
+                <a href="#curriculum" class="text-lux-stone hover:text-lux-champagne transition-colors duration-500 cursor-hover">Curriculum</a>
+                <a href="#epilogue" class="text-lux-stone hover:text-lux-champagne transition-colors duration-500 cursor-hover">Epilogue</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="relative z-10">
+        <section id="overview" class="min-h-screen flex flex-col justify-center px-6 sm:px-12 max-w-7xl mx-auto relative pt-20">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+                
+                <div class="lg:col-span-8 space-y-12 z-10 reveal">
+                    <div class="flex items-center space-x-6">
+                        <span class="w-16 h-[1px] bg-lux-champagne"></span>
+                        <span class="text-[9px] uppercase tracking-widest-plus text-lux-stone font-medium">Nhập môn Công nghệ số & AI</span>
+                    </div>
+                    
+                    <h1 class="text-6xl sm:text-8xl lg:text-[7.5rem] font-serif leading-[0.95] tracking-tight text-lux-mocha">
+                        <span class="block text-3xl sm:text-4xl mb-6 italic font-light text-lux-stone">The Digital Identity of</span>
+                        Hoàng Bùi<br>Khánh Chi.
+                    </h1>
+                    
+                    <div class="pl-0 sm:pl-24 max-w-2xl">
+                        <p class="text-lux-stone text-[15px] leading-[2.2] font-light">
+                            Tích hợp công nghệ số và trí tuệ nhân tạo để tối ưu hóa tri thức, sáng tạo nội dung giảng dạy và định hình tư duy giáo dục thế hệ mới tại Đại học Ngoại ngữ - ĐHQGHN.
+                        </p>
+                        
+                        <div class="pt-12">
+                            <a href="#curriculum" class="inline-flex items-center space-x-4 text-[10px] uppercase tracking-widest-plus text-lux-mocha hover:text-lux-champagne transition-colors duration-500 group cursor-hover">
+                                <span class="border-b border-lux-mocha/20 pb-1 group-hover:border-lux-champagne transition-colors">Khám phá Dự án</span>
+                                <i data-feather="chevron-down" class="w-4 h-4 group-hover:translate-y-2 transition-transform duration-700"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-4 relative reveal reveal-delay-1">
+                    <div class="bg-white p-12 shadow-[0_30px_80px_rgba(44,42,41,0.05)] border border-lux-sand relative z-10">
+                        <div class="text-center mb-10">
+                            <p class="font-serif text-3xl italic text-lux-champagne mb-2">Portfolio</p>
+                            <p class="text-[8px] uppercase tracking-widest-plus text-lux-stone">Dossier / 2026</p>
+                        </div>
+                        
+                        <div class="space-y-8 text-center">
+                            <div class="border-t border-lux-sand pt-8">
+                                <p class="text-[9px] uppercase tracking-widest-plus text-lux-stone mb-2">Họ và Tên</p>
+                                <p class="font-serif text-2xl text-lux-mocha">H.B. Khánh Chi</p>
+                            </div>
+                            
+                            <div class="grid grid-cols-2 gap-6 border-t border-lux-sand pt-8">
+                                <div>
+                                    <p class="text-[9px] uppercase tracking-widest-plus text-lux-stone mb-2">Mã Sinh Viên</p>
+                                    <p class="text-[11px] text-lux-mocha font-medium tracking-widest">25040036</p>
+                                </div>
+                                <div>
+                                    <p class="text-[9px] uppercase tracking-widest-plus text-lux-stone mb-2">Khóa</p>
+                                    <p class="text-[11px] text-lux-mocha font-medium tracking-widest">K59</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="absolute -top-6 -right-6 w-full h-full border border-lux-champagne/30 -z-10"></div>
+                </div>
+            </div>
+        </section>
+
+        <div class="w-full flex justify-center py-20 reveal">
+            <div class="w-[1px] h-32 bg-gradient-to-b from-lux-champagne/0 via-lux-champagne/50 to-lux-champagne/0"></div>
+        </div>
+
+        <section id="curriculum" class="max-w-7xl mx-auto px-6 sm:px-12 pb-32">
+            <div class="text-center mb-24 reveal">
+                <h2 class="font-serif text-5xl sm:text-6xl text-lux-mocha mb-6">The Curriculum.</h2>
+                <p class="text-lux-stone text-sm font-light tracking-widest uppercase">6 Phân hệ Kiến thức và Kỹ năng Số</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <div class="editorial-card p-10 lg:p-12 cursor-hover reveal" onclick="openModal('m1')">
+                    <div class="flex justify-between items-start mb-10">
+                        <span class="font-serif text-5xl text-lux-mocha/10 font-light italic">01</span>
+                        <span class="text-[8px] uppercase tracking-widest-plus text-lux-champagne">Hoàn thành</span>
+                    </div>
+                    <h3 class="font-serif text-2xl text-lux-mocha mb-4">Quản lý tệp & Thư mục</h3>
+                    <p class="text-lux-stone text-xs leading-[2] font-light mb-12">
+                        Thiết lập kiến trúc lưu trữ dữ liệu đám mây tối ưu, đảm bảo tính khoa học và nguyên tắc phân loại thông tin.
+                    </p>
+                    <div class="flex items-center space-x-3 text-[9px] uppercase tracking-widest-plus text-lux-mocha font-medium">
+                        <span>View Dossier</span>
+                        <i data-feather="arrow-right" class="w-3 h-3 text-lux-champagne"></i>
+                    </div>
+                </div>
+
+                <div class="editorial-card p-10 lg:p-12 opacity-70 reveal reveal-delay-1">
+                    <div class="flex justify-between items-start mb-10">
+                        <span class="font-serif text-5xl text-lux-mocha/10 font-light italic">02</span>
+                        <span class="text-[8px] uppercase tracking-widest-plus text-lux-stone">In Progress</span>
+                    </div>
+                    <h3 class="font-serif text-2xl text-lux-mocha/60 mb-4">Tìm kiếm & Đánh giá</h3>
+                    <p class="text-lux-stone text-xs leading-[2] font-light">
+                        Thẩm định nguồn tin số, lọc nhiễu dữ liệu và xác thực tính học thuật trong kỷ nguyên thông tin.
+                    </p>
+                </div>
+
+                <div class="editorial-card p-10 lg:p-12 opacity-70 reveal reveal-delay-2">
+                    <div class="flex justify-between items-start mb-10">
+                        <span class="font-serif text-5xl text-lux-mocha/10 font-light italic">03</span>
+                        <span class="text-[8px] uppercase tracking-widest-plus text-lux-stone">In Progress</span>
+                    </div>
+                    <h3 class="font-serif text-2xl text-lux-mocha/60 mb-4">Viết Prompt hiệu quả</h3>
+                    <p class="text-lux-stone text-xs leading-[2] font-light">
+                        Nghệ thuật giao tiếp với GenAI thông qua cấu trúc kỹ thuật: Persona, Task, Context, Format.
+                    </p>
+                </div>
+
+                <div class="editorial-card p-10 lg:p-12 opacity-70 reveal">
+                    <div class="flex justify-between items-start mb-10">
+                        <span class="font-serif text-5xl text-lux-mocha/10 font-light italic">04</span>
+                        <span class="text-[8px] uppercase tracking-widest-plus text-lux-stone">In Progress</span>
+                    </div>
+                    <h3 class="font-serif text-2xl text-lux-mocha/60 mb-4">Hợp tác trực tuyến</h3>
+                    <p class="text-lux-stone text-xs leading-[2] font-light">
+                        Ứng dụng nền tảng số để quản trị dự án, tối ưu hóa giao tiếp và phối hợp làm việc nhóm.
+                    </p>
+                </div>
+
+                <div class="editorial-card p-10 lg:p-12 opacity-70 reveal reveal-delay-1">
+                    <div class="flex justify-between items-start mb-10">
+                        <span class="font-serif text-5xl text-lux-mocha/10 font-light italic">05</span>
+                        <span class="text-[8px] uppercase tracking-widest-plus text-lux-stone">In Progress</span>
+                    </div>
+                    <h3 class="font-serif text-2xl text-lux-mocha/60 mb-4">Sáng tạo nội dung AI</h3>
+                    <p class="text-lux-stone text-xs leading-[2] font-light">
+                        Thiết kế tư liệu trực quan, biên tập truyền thông đa phương tiện với sự hỗ trợ của công nghệ AI.
+                    </p>
+                </div>
+
+                <div class="editorial-card p-10 lg:p-12 opacity-70 reveal reveal-delay-2">
+                    <div class="flex justify-between items-start mb-10">
+                        <span class="font-serif text-5xl text-lux-mocha/10 font-light italic">06</span>
+                        <span class="text-[8px] uppercase tracking-widest-plus text-lux-stone">In Progress</span>
+                    </div>
+                    <h3 class="font-serif text-2xl text-lux-mocha/60 mb-4">AI có trách nhiệm</h3>
+                    <p class="text-lux-stone text-xs leading-[2] font-light">
+                        Khung nguyên tắc đạo đức, bảo mật dữ liệu và chuẩn mực ứng xử khi sử dụng trí tuệ nhân tạo.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="epilogue" class="py-32 bg-[#2C2A29] text-lux-ivory relative reveal">
+            <div class="absolute inset-0 opacity-10 bg-[url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noise%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%221.5%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noise)%22/%3E%3C/svg%3E')] mix-blend-overlay"></div>
+            
+            <div class="max-w-5xl mx-auto px-6 sm:px-12 relative z-10 text-center">
+                <p class="text-[9px] uppercase tracking-widest-plus text-lux-champagne mb-8">The Epilogue</p>
+                <h2 class="font-serif text-4xl sm:text-6xl text-white mb-16 leading-tight">
+                    "Tư duy chuyển dịch từ việc tiếp nhận công cụ bị động sang tâm thế làm chủ hệ thống."
+                </h2>
+                
+                <div class="w-[1px] h-20 bg-lux-champagne/50 mx-auto mb-16"></div>
+
+                <div class="text-lux-sand/80 text-[14px] leading-[2.2] font-light max-w-3xl mx-auto text-left space-y-8">
+                    <p>
+                        Sự tinh gọn và hiệu quả không tự nhiên sinh ra, nó đến từ việc thiết lập các cấu trúc kỷ luật—điển hình như việc phân loại dữ liệu đám mây khoa học trong học phần này.
+                    </p>
+                    <p>
+                        Portfolio này không chỉ là bản tổng hợp điểm số, mà là một minh chứng (manifesto) cho sự chuyển giao số. Với tư cách là một sinh viên sư phạm Anh ngữ, em nhận thức rõ: công nghệ không làm giảm giá trị của người thầy, mà nó thiết lập một tiêu chuẩn giáo dục mới—tinh giản, sắc bén và thấu cảm hơn.
+                    </p>
+                </div>
+
+                <div class="mt-24 inline-block border border-lux-champagne/30 px-12 py-6">
+                    <p class="text-[8px] uppercase tracking-widest-plus text-lux-stone mb-2">Tự Đánh Giá</p>
+                    <p class="font-serif text-4xl text-lux-champagne italic">Tốt.</p>
+                </div>
+            </div>
+        </section>
+
+        <footer class="py-12 flex flex-col sm:flex-row justify-center sm:justify-between items-center px-6 sm:px-12 max-w-7xl mx-auto text-[9px] uppercase tracking-widest-plus text-lux-stone font-medium">
+            <p>© 2026 Hoàng Bùi Khánh Chi</p>
+            <div class="font-serif text-lg text-lux-mocha my-4 sm:my-0">H.B.K.C</div>
+            <p>ULIS-VNU • K59</p>
+        </footer>
+    </main>
+
+    <div id="modal-m1" class="fixed inset-0 z-[100] bg-[#2C2A29]/95 backdrop-blur-xl hidden opacity-0 transition-opacity duration-700 items-center justify-center p-4 sm:p-10">
+        <div class="absolute inset-0 cursor-hover" onclick="closeModal('m1')"></div>
+        
+        <div class="bg-lux-ivory w-full max-w-5xl h-[90vh] relative flex flex-col shadow-2xl transform scale-[0.98] transition-transform duration-700 ease-out z-10" id="modal-content-m1">
+            
+            <div class="flex justify-between items-center p-8 sm:px-12 sm:py-8 border-b border-lux-sand">
+                <div>
+                    <p class="text-[9px] uppercase tracking-widest-plus text-lux-champagne mb-2">Dossier 01</p>
+                    <h3 class="font-serif text-3xl text-lux-mocha">Quản lý tệp & Thư mục</h3>
+                </div>
+                <button onclick="closeModal('m1')" class="text-lux-stone hover:text-lux-mocha transition-colors cursor-hover">
+                    <span class="text-[10px] uppercase tracking-widest flex items-center space-x-2">
+                        <span>Close</span>
+                        <i data-feather="x" class="w-5 h-5 font-light"></i>
+                    </span>
+                </button>
+            </div>
+            
+            <div class="flex-grow p-6 sm:p-12 bg-white relative">
+                <div class="absolute inset-0 flex items-center justify-center text-[10px] tracking-widest-plus uppercase text-lux-stone font-light -z-10">
+                    <span class="animate-pulse">Retrieving Document...</span>
+                </div>
+                <div class="w-full h-full border border-lux-sand p-1 bg-white relative z-10">
+                    <iframe src="tmpjsn7nt_thao-tac-co-ban-voi-tep-tin-va-thu-muc-.pdf#view=FitH" class="w-full h-full border-none opacity-0 transition-opacity duration-1000" title="PDF Document" onload="this.style.opacity=1"></iframe>
+                </div>
+            </div>
+            
+            <div class="px-12 py-6 border-t border-lux-sand flex justify-end bg-[#FBF9F6]">
+                <a href="tmpjsn7nt_thao-tac-co-ban-voi-tep-tin-va-thu-muc-.pdf" target="_blank" class="inline-flex items-center space-x-3 text-[9px] uppercase tracking-widest-plus text-lux-mocha hover:text-lux-champagne transition-colors duration-300 cursor-hover">
+                    <span>View in Full Screen</span>
+                    <i data-feather="external-link" class="w-3 h-3"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Feather Icons
+        feather.replace();
+
+        /* --- CUSTOM ELEGANT CURSOR --- */
+        const cursorDot = document.getElementById('cursor-dot');
+        const cursorRing = document.getElementById('cursor-ring');
+        let mouseX = 0, mouseY = 0;
+        let ringX = 0, ringY = 0;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            
+            cursorDot.style.left = mouseX + 'px';
+            cursorDot.style.top = mouseY + 'px';
+        });
+
+        // Smooth follow for the ring
+        function animateCursor() {
+            let distX = mouseX - ringX;
+            let distY = mouseY - ringY;
+            ringX += distX * 0.15;
+            ringY += distY * 0.15;
+            
+            cursorRing.style.left = ringX + 'px';
+            cursorRing.style.top = ringY + 'px';
+            requestAnimationFrame(animateCursor);
+        }
+        animateCursor();
+
+        // Hover effects for links/buttons
+        const hoverElements = document.querySelectorAll('.cursor-hover, a, button, .editorial-card');
+        hoverElements.forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                cursorRing.style.transform = 'translate(-50%, -50%) scale(1.5)';
+                cursorRing.style.borderColor = 'rgba(44, 42, 41, 0.4)';
+                cursorDot.style.backgroundColor = '#2C2A29';
+            });
+            el.addEventListener('mouseleave', () => {
+                cursorRing.style.transform = 'translate(-50%, -50%) scale(1)';
+                cursorRing.style.borderColor = 'rgba(197, 160, 89, 0.4)';
+                cursorDot.style.backgroundColor = '#C5A059';
+            });
+        });
+
+        /* --- SCROLL REVEAL ANIMATIONS --- */
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target); // Run once
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => {
+            observer.observe(el);
+        });
+
+        /* --- NAVBAR BLUR ON SCROLL --- */
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('bg-lux-ivory/90', 'backdrop-blur-md', 'border-lux-sand');
+                nav.classList.remove('border-transparent');
+            } else {
+                nav.classList.remove('bg-lux-ivory/90', 'backdrop-blur-md', 'border-lux-sand');
+                nav.classList.add('border-transparent');
+            }
+        });
+
+        /* --- MODAL LOGIC --- */
+        function openModal(id) {
+            const modal = document.getElementById(`modal-${id}`);
+            const content = document.getElementById(`modal-content-${id}`);
+            
+            modal.classList.remove('hidden');
+            modal.style.display = 'flex';
+            
+            void modal.offsetWidth; // Trigger reflow
+            
+            modal.classList.remove('opacity-0');
+            content.classList.remove('scale-[0.98]');
+            content.classList.add('scale-100');
+            document.body.style.overflow = 'hidden'; 
+        }
+
+        function closeModal(id) {
+            const modal = document.getElementById(`modal-${id}`);
+            const content = document.getElementById(`modal-content-${id}`);
+            
+            modal.classList.add('opacity-0');
+            content.classList.remove('scale-100');
+            content.classList.add('scale-[0.98]');
+            document.body.style.overflow = '';
+            
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.style.display = 'none';
+            }, 700); 
+        }
+        
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                const openModalDiv = document.querySelector('[id^="modal-"]:not(.hidden)');
+                if (openModalDiv) {
+                    const id = openModalDiv.id.split('-')[1];
+                    closeModal(id);
+                }
+            }
+        });
+    </script>
+</body>
+</html>
